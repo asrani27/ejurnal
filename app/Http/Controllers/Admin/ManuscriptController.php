@@ -12,7 +12,7 @@ class ManuscriptController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Manuscript::with(['author', 'category', 'editor']);
+        $query = Manuscript::with(['author', 'category', 'manuscriptAssignments.editor']);
 
         if ($request->has('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
@@ -76,6 +76,11 @@ class ManuscriptController extends Controller
             'is_primary' => $isPrimary,
         ]);
 
+        // Also update editor_id on manuscript for primary editor display
+        if ($isPrimary) {
+            $manuscript->update(['editor_id' => $request->editor_id]);
+        }
+
         // Create status history
         $manuscript->statusHistories()->create([
             'old_status' => $manuscript->status,
@@ -102,6 +107,9 @@ class ManuscriptController extends Controller
         // Set this one as primary
         $assignment->update(['is_primary' => true]);
 
+        // Update editor_id on manuscript
+        $manuscript->update(['editor_id' => $assignment->editor_id]);
+
         return redirect()->back()->with('success', 'Editor utama berhasil diubah.');
     }
 
@@ -113,11 +121,15 @@ class ManuscriptController extends Controller
 
         $assignment->delete();
 
-        // If was primary, set another editor as primary
+        // If was primary, set another editor as primary and update manuscript editor_id
         if ($wasPrimary) {
             $firstAssignment = $manuscript->manuscriptAssignments()->first();
             if ($firstAssignment) {
                 $firstAssignment->update(['is_primary' => true]);
+                $manuscript->update(['editor_id' => $firstAssignment->editor_id]);
+            } else {
+                // No more editors, clear editor_id
+                $manuscript->update(['editor_id' => null]);
             }
         }
 
