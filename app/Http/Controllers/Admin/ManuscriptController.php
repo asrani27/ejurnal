@@ -67,6 +67,7 @@ class ManuscriptController extends Controller
 
         // Create new assignment
         $isPrimary = !$manuscript->manuscriptAssignments()->where('is_primary', true)->exists();
+        $oldStatus = $manuscript->status;
         
         $manuscript->manuscriptAssignments()->create([
             'editor_id' => $request->editor_id,
@@ -78,14 +79,22 @@ class ManuscriptController extends Controller
 
         // Also update editor_id on manuscript for primary editor display
         if ($isPrimary) {
-            $manuscript->update(['editor_id' => $request->editor_id]);
+            $manuscript->update([
+                'editor_id' => $request->editor_id,
+                'status' => 'under_review',
+            ]);
         }
 
         // Create status history
+        $remarks = 'Editor ' . $editor->name . ' ditugaskan untuk mengelola naskah ini.' . ($isPrimary ? ' (Editor Utama)' : '');
+        if ($isPrimary) {
+            $remarks .= '. Status diubah menjadi "Ditinjau"';
+        }
+        
         $manuscript->statusHistories()->create([
-            'old_status' => $manuscript->status,
-            'new_status' => $manuscript->status,
-            'remarks' => 'Editor ' . $editor->name . ' ditugaskan untuk mengelola naskah ini.' . ($isPrimary ? ' (Editor Utama)' : ''),
+            'old_status' => $oldStatus,
+            'new_status' => $isPrimary ? 'under_review' : $oldStatus,
+            'remarks' => $remarks,
             'changed_by' => auth()->id(),
             'created_at' => now(),
         ]);
