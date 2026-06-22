@@ -277,39 +277,6 @@
                 </button>
             </form>
 
-            <!-- Divider -->
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
-                <div style="flex:1;height:1px;background:#eaecf4;"></div>
-                <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#bbb;">atau akses aman
-                    melalui</span>
-                <div style="flex:1;height:1px;background:#eaecf4;"></div>
-            </div>
-
-            <!-- SSO + Biometric -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem;">
-                <button class="btn-alt"
-                    style="padding:10px;border:1.5px solid #e5e8f0;border-radius:9px;background:#fff;font-size:0.83rem;font-weight:500;color:#555;display:flex;align-items:center;justify-content:center;gap:7px;">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <circle cx="8" cy="11" r="3" />
-                        <path d="m10.7 13.4-.7.6H5l-.7-.6A3 3 0 0 1 2 11c0-1.7 1.3-3 3-3" />
-                        <path d="M22 11c0-1.7-1.3-3-3-3s-3 1.3-3 3 1.3 3 3 3" />
-                        <path d="M22 11h-3" />
-                    </svg>
-                    SSO
-                </button>
-                <button class="btn-alt"
-                    style="padding:10px;border:1.5px solid #e5e8f0;border-radius:9px;background:#fff;font-size:0.83rem;font-weight:500;color:#555;display:flex;align-items:center;justify-content:center;gap:7px;">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
-                        viewBox="0 0 24 24">
-                        <path d="M12 10a2 2 0 0 0-2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2" />
-                        <path d="M12 7a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5s-5-2.2-5-5" />
-                        <path d="M12 4a8 8 0 0 1 8 8c0 4.4-3.6 8-8 8S4 16.4 4 12" />
-                    </svg>
-                    Biometric
-                </button>
-            </div>
-
             <!-- Register -->
             <p style="text-align:center;font-size:0.82rem;color:#888;">
                 Kurator baru?
